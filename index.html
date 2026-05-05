@@ -1,0 +1,963 @@
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Intro Improv Class — 2 Hours</title>
+
+  <style>
+
+    :root {
+
+      --bg: #f7f6f3;
+
+      --paper: #ffffff;
+
+      --base: #2b2a28;
+
+      --accent: #c9c2b6;
+
+      --muted: #7a746c;
+
+      --line: #e5e1da;
+
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+
+      --radius: 20px;
+
+    }
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    html {
+
+      scroll-behavior: smooth;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      background: var(--bg);
+
+      color: var(--base);
+
+      line-height: 1.55;
+
+    }
+
+    .page {
+
+      max-width: 1080px;
+
+      margin: 0 auto;
+
+      padding: 58px 24px 80px;
+
+    }
+
+    .hero {
+
+      background: var(--paper);
+
+      border: 1px solid var(--line);
+
+      border-radius: 34px;
+
+      padding: clamp(30px, 6vw, 64px);
+
+      box-shadow: var(--shadow);
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+    .hero::after {
+
+      content: "";
+
+      position: absolute;
+
+      right: -80px;
+
+      top: -80px;
+
+      width: 260px;
+
+      height: 260px;
+
+      border-radius: 50%;
+
+      background: rgba(201, 194, 182, 0.25);
+
+    }
+
+    .eyebrow {
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.16em;
+
+      font-size: 12px;
+
+      color: var(--muted);
+
+      font-weight: 700;
+
+      margin-bottom: 18px;
+
+    }
+
+    h1 {
+
+      font-size: clamp(42px, 7vw, 78px);
+
+      line-height: 0.93;
+
+      margin: 0;
+
+      letter-spacing: -0.06em;
+
+      max-width: 760px;
+
+      font-weight: 650;
+
+    }
+
+    .intro {
+
+      max-width: 690px;
+
+      font-size: clamp(18px, 2vw, 22px);
+
+      color: var(--muted);
+
+      margin: 24px 0 0;
+
+    }
+
+    .meta {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-top: 30px;
+
+    }
+
+    .pill {
+
+      padding: 10px 14px;
+
+      border-radius: 999px;
+
+      background: rgba(201, 194, 182, 0.28);
+
+      color: var(--base);
+
+      font-weight: 650;
+
+      font-size: 14px;
+
+    }
+
+    .two-col {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 18px;
+
+      margin-top: 22px;
+
+    }
+
+    .card,
+
+    .scene-card,
+
+    .step {
+
+      background: var(--paper);
+
+      border: 1px solid var(--line);
+
+      border-left: 4px solid var(--accent);
+
+      border-radius: var(--radius);
+
+      box-shadow: var(--shadow);
+
+    }
+
+    .card {
+
+      padding: 26px;
+
+    }
+
+    h2 {
+
+      font-size: 27px;
+
+      line-height: 1.08;
+
+      letter-spacing: -0.035em;
+
+      margin: 0 0 16px;
+
+      font-weight: 650;
+
+    }
+
+    h3 {
+
+      font-size: 19px;
+
+      line-height: 1.2;
+
+      letter-spacing: -0.02em;
+
+      margin: 0 0 8px;
+
+      font-weight: 650;
+
+    }
+
+    p {
+
+      margin: 0 0 12px;
+
+    }
+
+    ul {
+
+      margin: 0;
+
+      padding-left: 19px;
+
+    }
+
+    li {
+
+      margin: 7px 0;
+
+    }
+
+    .section {
+
+      margin-top: 38px;
+
+    }
+
+    .section-head {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: end;
+
+      gap: 20px;
+
+      margin-bottom: 16px;
+
+      padding: 0 4px 12px;
+
+      border-bottom: 1px solid var(--line);
+
+    }
+
+    .section-head h2 {
+
+      margin: 0;
+
+    }
+
+    .duration {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      font-weight: 650;
+
+      white-space: nowrap;
+
+    }
+
+    .timeline {
+
+      display: grid;
+
+      gap: 14px;
+
+    }
+
+    .step {
+
+      display: grid;
+
+      grid-template-columns: 120px 1fr;
+
+      gap: 20px;
+
+      padding: 20px;
+
+    }
+
+    .time {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      font-weight: 700;
+
+      padding-top: 4px;
+
+    }
+
+    .badge {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-width: 32px;
+
+      height: 32px;
+
+      border-radius: 50%;
+
+      color: var(--base);
+
+      font-size: 14px;
+
+      font-weight: 750;
+
+      margin-right: 9px;
+
+      vertical-align: 1px;
+
+      background: var(--accent);
+
+    }
+
+    .goal-text {
+
+      color: var(--muted);
+
+      margin: 0 0 10px;
+
+    }
+
+    .scene-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 18px;
+
+    }
+
+    .scene-card {
+
+      padding: 26px;
+
+    }
+
+    .mini-block {
+
+      margin-top: 18px;
+
+      padding-top: 16px;
+
+      border-top: 1px solid var(--line);
+
+    }
+
+    .focus-box {
+
+      display: grid;
+
+      grid-template-columns: 1.1fr 0.9fr;
+
+      gap: 18px;
+
+      margin-top: 18px;
+
+    }
+
+    .cue-list {
+
+      display: grid;
+
+      gap: 9px;
+
+      margin-top: 12px;
+
+    }
+
+    .cue {
+
+      background: var(--accent);
+
+      color: var(--base);
+
+      border-radius: 999px;
+
+      padding: 10px 14px;
+
+      font-weight: 650;
+
+      text-align: center;
+
+    }
+
+    footer {
+
+      color: var(--muted);
+
+      margin-top: 42px;
+
+      text-align: center;
+
+      font-size: 14px;
+
+    }
+
+    @media (max-width: 780px) {
+
+      .page {
+
+        padding: 28px 16px 54px;
+
+      }
+
+      .two-col,
+
+      .scene-grid,
+
+      .focus-box {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .step {
+
+        grid-template-columns: 1fr;
+
+        gap: 6px;
+
+      }
+
+      .section-head {
+
+        align-items: start;
+
+        flex-direction: column;
+
+        gap: 6px;
+
+      }
+
+    }
+
+    @media print {
+
+      body {
+
+        background: white;
+
+      }
+
+      .page {
+
+        max-width: none;
+
+        padding: 20px;
+
+      }
+
+      .hero,
+
+      .card,
+
+      .step,
+
+      .scene-card {
+
+        box-shadow: none;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="page">
+
+    <section class="hero">
+
+      <div class="eyebrow">Workshop plan · 2 hours</div>
+
+      <h1>Intro Improv Class</h1>
+
+      <p class="intro">A beginner-friendly theater improvisation class focused on connection, presence, body activation, emotional expression, and spontaneous response.</p>
+
+      <div class="meta">
+
+        <div class="pill">Beginner friendly</div>
+
+        <div class="pill">Body-based</div>
+
+        <div class="pill">No pressure to be funny</div>
+
+      </div>
+
+    </section>
+
+    <section class="two-col">
+
+      <article class="card">
+
+        <h2>Goal of the class</h2>
+
+        <ul>
+
+          <li>Introduce improv and its benefits.</li>
+
+          <li>Learn names and establish basic connection.</li>
+
+          <li>Get out of the head and into the body.</li>
+
+          <li>Create a feeling of engagement and aliveness.</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <h2>Core approach</h2>
+
+        <ul>
+
+          <li>Small, fast wins.</li>
+
+          <li>No time for overthinking.</li>
+
+          <li>No discussion of mistakes.</li>
+
+          <li>Simple rules, immediate action, short feedback.</li>
+
+        </ul>
+
+      </article>
+
+    </section>
+
+    <section class="section">
+
+      <div class="section-head">
+
+        <h2>Warm-up block</h2>
+
+        <div class="duration">≈ 40–45 min</div>
+
+      </div>
+
+      <div class="timeline">
+
+        <article class="step">
+
+          <div class="time">5–10 min</div>
+
+          <div>
+
+            <h3><span class="badge">1</span>Name Game</h3>
+
+            <p class="goal-text">Goal: learn names, create first connection, reduce tension.</p>
+
+            <ul>
+
+              <li>Simple name exchange in motion.</li>
+
+              <li>Encourage eye contact.</li>
+
+              <li>Keep pace active.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="step">
+
+          <div class="time">5–10 min</div>
+
+          <div>
+
+            <h3><span class="badge">2</span>Zip–Zap–Boing</h3>
+
+            <p class="goal-text">Goal: focus, attention, group awareness.</p>
+
+            <ul>
+
+              <li>Clear eye contact before sending.</li>
+
+              <li>Immediate response required.</li>
+
+              <li>Restart if attention drops.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="step">
+
+          <div class="time">10 min</div>
+
+          <div>
+
+            <h3><span class="badge">3</span>Chaotic Movement + 1–2–3 Replace</h3>
+
+            <p class="goal-text">Goal: reduce self-monitoring and move into the body.</p>
+
+            <ul>
+
+              <li>Walking in space, switching speeds on cue.</li>
+
+              <li>1 → clap, 2 → jump, 3 → sound.</li>
+
+              <li>Increase tempo gradually.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="step">
+
+          <div class="time">5–7 min</div>
+
+          <div>
+
+            <h3><span class="badge">4</span>Sensei</h3>
+
+            <p class="goal-text">Goal: fast connection and non-verbal awareness.</p>
+
+            <ul>
+
+              <li>Players choose arm positions at the same time.</li>
+
+              <li>If they match, they bow and say “Sensei.”</li>
+
+              <li>Keep it quick, precise, and playful.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="step">
+
+          <div class="time">10 min</div>
+
+          <div>
+
+            <h3><span class="badge">5</span>Yes / No Game</h3>
+
+            <p class="goal-text">Goal: first emotional expression and interaction.</p>
+
+            <ul>
+
+              <li>Only “yes” and “no.”</li>
+
+              <li>Vary tone, intention, and body.</li>
+
+              <li>Focus on how, not what.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="section-head">
+
+        <h2>Structured scenes</h2>
+
+        <div class="duration">≈ 50–60 min total</div>
+
+      </div>
+
+      <div class="scene-grid">
+
+        <article class="scene-card">
+
+          <h2>Round 1</h2>
+
+          <p class="goal-text">Pairs. Controlled conditions.</p>
+
+          <h3>Give exactly</h3>
+
+          <ul>
+
+            <li>Relationship, e.g. coworkers.</li>
+
+            <li>Situation, e.g. asking for help.</li>
+
+            <li>Emotion for each, e.g. annoyed / eager.</li>
+
+          </ul>
+
+          <div class="mini-block">
+
+            <h3>Rules</h3>
+
+            <ul>
+
+              <li>Start immediately.</li>
+
+              <li>1–2 minutes max.</li>
+
+              <li>No need for plot.</li>
+
+              <li>Stop scenes early.</li>
+
+            </ul>
+
+          </div>
+
+          <div class="mini-block">
+
+            <h3>Feedback</h3>
+
+            <ul>
+
+              <li>Truthful reactions.</li>
+
+              <li>Moments of listening.</li>
+
+              <li>Very short comments only.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="scene-card">
+
+          <h2>Round 2</h2>
+
+          <p class="goal-text">Less control, more direct response.</p>
+
+          <h3>Changes</h3>
+
+          <ul>
+
+            <li>Remove assigned emotions.</li>
+
+            <li>Start from current internal state.</li>
+
+          </ul>
+
+          <div class="mini-block">
+
+            <h3>Add constraint</h3>
+
+            <ul>
+
+              <li>Limited speech: 1 word each.</li>
+
+              <li>Alternative: one person has 1 word, the other has 3 words.</li>
+
+            </ul>
+
+          </div>
+
+          <div class="mini-block">
+
+            <h3>Goal</h3>
+
+            <ul>
+
+              <li>Reduce overthinking.</li>
+
+              <li>Force reaction over planning.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="scene-grid">
+
+        <article class="scene-card">
+
+          <h2>Optional: Status</h2>
+
+          <p class="duration">≈ 10–15 min, if time left</p>
+
+          <div class="mini-block">
+
+            <h3>Concept</h3>
+
+            <ul>
+
+              <li>High status: takes space.</li>
+
+              <li>Low status: gives space.</li>
+
+            </ul>
+
+          </div>
+
+          <div class="mini-block">
+
+            <h3>Execution</h3>
+
+            <ul>
+
+              <li>Simple pair interaction.</li>
+
+              <li>No complex scene, just behavior.</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="scene-card">
+
+          <h2>Closing circle</h2>
+
+          <p class="duration">Last 5 min</p>
+
+          <div class="mini-block">
+
+            <ul>
+
+              <li>Close the environment intentionally.</li>
+
+              <li>Ask for short feedback.</li>
+
+              <li>Prompt: “What moment felt most alive or surprising?”</li>
+
+            </ul>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="focus-box">
+
+      <article class="card">
+
+        <h2>Teacher focus</h2>
+
+        <p>Continuously redirect:</p>
+
+        <ul>
+
+          <li>Thinking → reacting</li>
+
+          <li>Performing → connecting</li>
+
+          <li>Inventing → noticing</li>
+
+        </ul>
+
+      </article>
+
+      <article class="card">
+
+        <h2>Short cues</h2>
+
+        <div class="cue-list">
+
+          <div class="cue">“Look at the partner.”</div>
+
+          <div class="cue">“Don’t prepare.”</div>
+
+          <div class="cue">“Respond.”</div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <footer>
+
+      Intro Improv Class Plan · Theater Improvisation · Beginner Session
+
+    </footer>
+
+  </main>
+
+</body>
+
+</html>
+
+"""
+
+path = Path("/mnt/data/intro-improv-class-plan-neutral.html")
+
+path.write_text(html, encoding="utf-8")
+
+path
